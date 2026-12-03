@@ -1,0 +1,18 @@
+{
+  "name": "S&S House Rental",
+  "short_name": "S&S Rental",
+  "description": "S&S House Rental - Monthly Rentals and Transient Accommodation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f1",
+  "theme_color": "#5b4635",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
