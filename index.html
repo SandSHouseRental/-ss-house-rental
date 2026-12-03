@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b4635">
+<link rel="manifest" href="./manifest.json">
+<title>S&S House Rental</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf7f1;color:#443629}
+header{background:#eee4d7;text-align:center;padding:25px}
+header img{width:145px;height:145px;object-fit:contain}
+header p{margin:5px}
+nav{display:flex;justify-content:center;gap:15px;padding:15px;flex-wrap:wrap}
+nav a{color:#493829;text-decoration:none;font-weight:bold;font-size:13px}
+.hero{text-align:center;padding:40px 18px}
+.hero h2{font-size:29px}
+section{padding:25px 18px;max-width:850px;margin:auto}
+h2{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:white;padding:20px;border-radius:12px;text-align:center}
+.assistant{background:#eee4d7;border-radius:15px;padding:18px}
+input{width:100%;padding:14px;border:1px solid #cbbba8;border-radius:8px;font-size:16px}
+.question{display:block;width:100%;text-align:left;margin-top:9px;padding:12px;background:white;border:1px solid #ddd;border-radius:8px;color:#443629}
+#answer{background:white;border-radius:10px;padding:15px;margin-top:15px;line-height:1.6;display:none}
+.btn{display:inline-block;background:#5b4635;color:white;padding:13px 20px;border-radius:8px;text-decoration:none}
+footer{text-align:center;background:#5b4635;color:white;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<img src="./logo.png" alt="S&S House Rental Logo">
+<p>Your comfortable space in South Caloocan</p>
+</header>
+<nav>
+<a href="#home">HOME</a>
+<a href="#monthly">MONTHLY RENTAL</a>
+<a href="#transient">TRANSIENT</a>
+<a href="#faq">ASK US</a>
+</nav>
+<div class="hero" id="home">
+<h2>Find Your Comfortable Space.</h2>
+<p>Affordable monthly rentals and transient accommodation.</p>
+<a class="btn" href="#monthly">Explore Our Rentals</a>
+</div>
+<section id="monthly">
+<h2>Monthly Rental Units</h2>
+<div class="cards">
+<div class="card"><h3>Solo Units</h3><p>Comfortable spaces for individuals.</p></div>
+<div class="card"><h3>Couple Units</h3><p>Practical spaces for couples.</p></div>
+</div>
+<p style="text-align:center">Contact us for current rates and availability.</p>
+</section>
+<section id="transient">
+<h2>Transient Accommodation</h2>
+<div class="card">
+<h3>Short-Term Stay</h3>
+<p>Ask us about our room packages and availability.</p>
+</div>
+</section>
+<section>
+<h2>Our Amenities</h2>
+<div class="cards">
+<div class="card">📶<h3>Free Wi-Fi</h3><p>1 gadget per unit</p></div>
+<div class="card">💧<h3>Free Water</h3></div>
+<div class="card">📹<h3>CCTV</h3><p>Gated compound</p></div>
+<div class="card">🧺<h3>Laundry</h3><p>₱60 / 45 minutes</p></div>
+</div>
+<p style="text-align:center">Electricity is individually submetered.</p>
+</section>
+<section id="faq">
+<h2>S&S Virtual Assistant</h2>
+<p>Ask in English or Taglish.</p>
+<div class="assistant">
+<input id="search" placeholder="Type your question..." oninput="findAnswer()">
+<button class="question" onclick="ask('requirements')">What are your move-in requirements?</button>
+<button class="question" onclick="ask('electricity')">Is electricity included?</button>
+<button class="question" onclick="ask('wifi')">May free Wi-Fi ba?</button>
+<button class="question" onclick="ask('water')">Is water free?</button>
+<button class="question" onclick="ask('availability')">May available unit pa ba?</button>
+<button class="question" onclick="ask('transient')">How much is transient?</button>
+<div id="answer"></div>
+</div>
+</section>
+<section style="text-align:center">
+<h2>Need Assistance?</h2>
+<p>Message us for inquiries and reservations.</p>
+<a class="btn" href="https://m.me/" target="_blank">Facebook Messenger</a>
+</section>
+<footer>
+<strong>S&S HOUSE RENTAL</strong>
+<p>South Caloocan, Philippines</p>
+</footer>
+<script>
+const faqs={
+requirements:{keys:["requirement","deposit","advance","move in","magkano deposit"],answer:"Our requirements are 1 month advance, 1 month deposit, and 1 month security deposit for utilities and damages."},
+electricity:{keys:["electricity","electric","kuryente","meralco"],answer:"Electricity is individually submetered and charged according to actual consumption."},
+wifi:{keys:["wifi","wi-fi","internet"],answer:"Yes! Free Wi-Fi is provided for one gadget per unit."},
+water:{keys:["water","tubig"],answer:"Yes! Free water usage is included."},
+availability:{keys:["available","vacant","bakante","may unit"],answer:"Unit availability changes. Please contact our administrator through Messenger to confirm."},
+transient:{keys:["transient","overnight","daily","short stay"],answer:"Please message our administrator for current transient rates, packages, and availability."}
+};
+function showAnswer(message){
+const box=document.getElementById("answer");
+box.style.display="block";
+box.textContent=message;
+}
+function ask(key){document.getElementById("search").value="";showAnswer(faqs[key].answer);}
+function findAnswer(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+if(!q){document.getElementById("answer").style.display="none";return;}
+let best=null,score=0;
+for(const item of Object.values(faqs)){
+let current=0;
+for(const word of item.keys)if(q.includes(word))current=Math.max(current,word.length);
+if(current>score){score=current;best=item;}
+}
+showAnswer(best?best.answer:"I couldn't find an approved answer. Please contact our administrator through Messenger.");
+}
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));
+}
+</script>
+</body>
+</html>
