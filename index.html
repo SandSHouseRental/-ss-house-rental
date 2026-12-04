@@ -164,6 +164,21 @@ el('home').classList.add('hidden');
 el('login').classList.remove('hidden');
 el('admin').classList.add('hidden');
 }
+  function addLinkedText(parent,text){
+  const parts=String(text ?? '').split(/(https?:\/\/[^\s<>"']+)/g);
+  parts.forEach(part=>{
+    if(/^https?:\/\//i.test(part)){
+      const link=document.createElement('a');
+      link.href=part;
+      link.textContent=part;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      parent.appendChild(link);
+    }else{
+      parent.appendChild(document.createTextNode(part));
+    }
+  });
+  }
 function showAdmin(){
 el('home').classList.add('hidden');
 el('login').classList.add('hidden');
@@ -219,7 +234,7 @@ answer.style.display=answer.style.display==='block'?'none':'block';
 },'topic');
 const answer=document.createElement('div');
 answer.className='answer';
-answer.textContent=f.answer || '';
+addLinkedText(answer,f.answer || '');
 wrap.append(button,answer);
 box.appendChild(wrap);
 });
