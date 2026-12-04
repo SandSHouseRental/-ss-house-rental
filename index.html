@@ -209,6 +209,7 @@ await loadAdmin();
 async function loadFaqs(){
 const box=el('faqList');
 box.replaceChildren();
+const {data,error}=await db.from('faqs').select('*').eq('is_active',true).order('id',{ascending:true});
 const {data,error}=await db.from('faqs').select('*').eq('is_active',true);
 if(error){box.textContent='Information is temporarily unavailable. Please message us.';return;}
 if(!data || !data.length){box.textContent='Please message us for rental inquiries and information.';return;}
